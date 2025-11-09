@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💖 Feliz Cumpleaños 💖</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(180deg, #ffe6f0, #fff0f6, #fff);
+      font-family: 'Segoe UI', cursive;
+      color: #b30059;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      margin-top: 70px;
+      font-size: 2.5em;
+      color: #cc0066;
+      text-shadow: 1px 1px 5px #ffd6eb;
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    p {
+      font-size: 1.2em;
+      width: 85%;
+      margin: 20px auto;
+      color: #993366;
+      line-height: 1.6em;
+      animation: fadeIn 5s ease-in-out;
+    }
+
+    button {
+      background-color: #ff99cc;
+      border: none;
+      color: white;
+      padding: 12px 26px;
+      font-size: 1.1em;
+      border-radius: 30px;
+      cursor: pointer;
+      margin-top: 25px;
+      box-shadow: 0 0 12px #ffcce0;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background-color: #ff66b3;
+    }
+
+    .symbol {
+      position: absolute;
+      pointer-events: none;
+      animation: float 15s linear infinite;
+      opacity: 0.85;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); }
+      100% { transform: translateY(-10vh) rotate(360deg); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    footer {
+      position: absolute;
+      bottom: 10px;
+      width: 100%;
+      font-size: 1em;
+      color: #b30059;
+    }
+
+    .glow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+      animation: glow 6s infinite alternate;
+      z-index: -1;
+    }
+
+    @keyframes glow {
+      0% { opacity: 0.6; }
+      100% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow"></div>
+
+  <h1>🎂Feliz Cumpleaños, Mi Querida Emy🎉</h1>
+  <p>
+    Hoy es tu día, no puedo dejar pasar la oportunidad de recordarte lo especial que eres. 💫  
+    Agradezco cada momento compartido, cada risa, cada palabra y cada mirada.  
+    Sigues siendo una persona maravillosa, llena de luz y ternura.  
+    Deseo que este nuevo año te traiga todo lo que tu corazón sueña.  
+    Siempre vas a tener un lugar bonito en mi recuerdo y en mi corazón. Te amo Elmita🌸  
+  </p>
+
+  <button onclick="playMusic()">🎵 Escuchar canción</button>
+
+  <!-- 🎶 Tu música (solo cambia el nombre del archivo si es necesario) -->
+  <audio id="bgMusic" src="Reik - Un Amor de Verdad Video Oficial.mp3"></audio>
+
+  <footer>💖 Con mucho cariño, de alguien que nunca te olvida 💖</footer>
+
+  <script>
+    function playMusic() {
+      const music = document.getElementById('bgMusic');
+      music.play();
+    }
+
+    const emojis = ['🦋','🌸','🌺','💐','🌷','🌹','✨'];
+    for (let i = 0; i < 25; i++) {
+      const el = document.createElement('div');
+      el.className = 'symbol';
+      el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.animationDuration = 10 + Math.random() * 10 + 's';
+      el.style.fontSize = 20 + Math.random() * 22 + 'px';
+      document.body.appendChild(el);
+    }
+  </script>
+</body>
+</html>
